@@ -1,0 +1,99 @@
+[
+  {
+    "categoria": "Desayunos",
+    "items": [
+      {
+        "nombre": "Café del Amanecer",
+        "descripcion": "Tostadas francesas, fruta de temporada y café de grano o té.",
+        "precio": 7500
+      },
+      {
+        "nombre": "Huevos Benedictinos",
+        "descripcion": "Pochados sobre muffin inglés con salsa holandesa y tocino ahumado.",
+        "precio": 9900
+      }
+    ]
+  },
+  {
+    "categoria": "Almuerzos",
+    "items": [
+      {
+        "nombre": "Risotto de Champiñones",
+        "descripcion": "Cremoso risotto con champiñones silvestres y aceite de trufa blanca.",
+        "precio": 14500
+      },
+      {
+        "nombre": "Salmón a la Parrilla",
+        "descripcion": "Con puré de habas y una delicada salsa de eneldo.",
+        "precio": 16800
+      },
+      {
+        "nombre": "Lomo Saltado de la Casa",
+        "descripcion": "Trozos de filete flambeados al pisco, con papas fritas rústicas y arroz.",
+        "precio": 17900
+      },
+      {
+        "nombre": "Curry de Garbanzos (Vegano)",
+        "descripcion": "Curry cremoso con espinacas, leche de coco y especias de la India.",
+        "precio": 13800
+      }
+    ]
+  },
+  {
+    "categoria": "Bebidas y Jugos Naturales",
+    "items": [
+      {
+        "nombre": "Limonada Menta Jengibre",
+        "descripcion": "Refrescante y natural, endulzada con sirope de agave.",
+        "precio": 4500
+      },
+      {
+        "nombre": "Jugo de Frutilla y Menta",
+        "descripcion": "Jugo natural de frutillas frescas de temporada con un toque de menta.",
+        "precio": 4800
+      },
+      {
+        "nombre": "Té Helado de la Casa",
+        "descripcion": "Infusión de té negro con notas cítricas de maracuyá y naranja.",
+        "precio": 4200
+      }
+    ]
+  },
+  {
+    "categoria": "Cócteles y Licores",
+    "items": [
+      {
+        "nombre": "Pisco Sour Premium",
+        "descripcion": "Elaborado con pisco artesanal y limones frescos de Pica.",
+        "precio": 6500
+      },
+      {
+        "nombre": "Gin Tónic de Autor",
+        "descripcion": "Gin premium con tónica, pepino y un twist de pomelo.",
+        "precio": 8500
+      },
+      {
+        "nombre": "Copa de Carménère Reserva",
+        "descripcion": "Vino tinto chileno, cuerpo medio con notas de frutos rojos y especias.",
+        "precio": 5500
+      }
+    ]
+  },
+  {
+    "categoria": "Postres",
+    "items": [
+      {
+        "nombre": "Volcán de Chocolate",
+        "descripcion": "Intenso bizcocho de chocolate con centro líquido, acompañado de helado de vainilla.",
+        "precio": 6900
+      },
+      {
+        "nombre": "Tarta de Maracuyá",
+        "descripcion": "Cremosa tarta sobre una base de galleta, con el equilibrio perfecto de dulzor y acidez.",
+        "precio": 6500
+      }
+    ]
+  }
+
+  
+]
