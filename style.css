@@ -5,8 +5,14 @@
     --primary-text: #EAEAEA;
     --secondary-text: #A0A0A0;
     --accent-color: #D4AF37; /* Un tono dorado elegante */
+    --success-color: #28a745;
+    --error-color: #dc3545;
     --font-title: 'Cormorant Garamond', serif;
     --font-body: 'Lato', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 * {
@@ -30,10 +36,80 @@ body {
     animation: fadeIn 1s ease-in-out;
 }
 
-/* --- ENCABEZADO --- */
+
+/* ========= INICIO HERO SECTION STYLES (NUEVO) ========= */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop'); /* IMAGEN DE FONDO - CAMBIAR POR UNA PROPIA */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efecto Parallax */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Capa oscura para legibilidad */
+}
+
+.hero-content {
+    position: relative; /* Para que esté sobre el overlay */
+    z-index: 2;
+    animation: slideUp 1.2s ease-out;
+}
+
+.hero-content h1 {
+    font-family: var(--font-title);
+    font-size: 5rem;
+    color: var(--accent-color);
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero-content .subtitle {
+    font-size: 1.5rem;
+    color: var(--primary-text);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    border: 2px solid var(--accent-color);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: transparent;
+    color: var(--accent-color);
+    transform: scale(1.05);
+}
+/* ========= FIN HERO SECTION STYLES ========= */
+
+
+/* --- ENCABEZADO DENTRO DE LA PÁGINA --- */
 header {
     text-align: center;
     margin-bottom: 4rem;
+    margin-top: 4rem; /* Espacio superior después de la portada */
 }
 
 header h1 {
@@ -85,13 +161,14 @@ section h2 {
     padding: 1.5rem;
     border-radius: 8px;
     margin-bottom: 1rem;
-    border: 1px solid #282828;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid transparent; /* Borde inicial transparente */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .menu-item:hover {
-    transform: translateY(-5px);
+    transform: translateY(-5px) scale(1.02);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-color: var(--accent-color);
 }
 
 .menu-item h4 {
@@ -162,6 +239,7 @@ section h2 {
 
 #resumen-pedido p {
     color: var(--secondary-text);
+    padding: 0.2rem 0;
 }
 
 .order-summary .total {
@@ -223,6 +301,8 @@ button[type="submit"] {
     font-weight: bold;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
 
 button[type="submit"]:hover {
@@ -239,14 +319,202 @@ footer {
     color: var(--secondary-text);
 }
 
+/* ========= INICIO MODAL STYLES (NUEVO) ========= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.modal-overlay:not(.hidden) {
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--card-color);
+    padding: 2.5rem;
+    border-radius: 8px;
+    border-top: 5px solid var(--accent-color);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+.modal-overlay:not(.hidden) .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--secondary-text);
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+}
+.modal-close:hover {
+    color: var(--primary-text);
+}
+
+#modal-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+#modal-icon.success { color: var(--success-color); }
+#modal-icon.error { color: var(--error-color); }
+
+#modal-title {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+#modal-message {
+    color: var(--secondary-text);
+    font-size: 1.1rem;
+}
+/* ========= FIN MODAL STYLES ========= */
+
+
 /* --- ANIMACIONES Y RESPONSIVIDAD --- */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3.5rem; }
+    .hero-content .subtitle { font-size: 1.2rem; }
+}
+
 @media (max-width: 600px) {
     header h1 { font-size: 2.5rem; }
     .menu-item { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .item-price-action { width: 100%; justify-content: space-between; }
+    .hero-content h1 { font-size: 2.8rem; }
 }
+/* ========= INICIO ESTILOS DEL MODAL ÚNICO (Sin conflictos) ========= */
+/* El nuevo .bm-hidden para que no choque con el .hidden del formulario */
+.bm-hidden {
+    display: none;
+}
+
+.bm-overlay {
+    position: fixed; /* Para que quede sobre todo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none; /* <-- evita bloquear clics cuando está oculto */
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.bm-overlay:not(.bm-hidden) {
+    opacity: 1;
+    pointer-events: auto; /* <-- solo permite clics cuando está visible */
+}
+
+.bm-content {
+    background-color: var(--card-color);
+    padding: 2.5rem;
+    border-radius: 8px;
+    border-top: 5px solid var(--accent-color);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    opacity: 0;
+}
+.bm-overlay:not(.bm-hidden) .bm-content {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.bm-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--secondary-text);
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.bm-close:hover {
+    color: var(--primary-text);
+    transform: rotate(90deg);
+}
+
+#bm-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+#bm-icon.success { 
+    color: var(--success-color);
+    border: 3px solid var(--success-color);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#bm-icon.error { 
+    color: var(--error-color);
+    border: 3px solid var(--error-color);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#bm-title {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--primary-text);
+}
+
+#bm-message {
+    color: var(--secondary-text);
+    font-size: 1.1rem;
+}
+/* ========= FIN ESTILOS DEL MODAL ÚNICO ========= */

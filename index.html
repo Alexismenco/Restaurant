@@ -8,26 +8,33 @@
     
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <script id="configuracion-restaurante">
         const config = {
-            <!-- CAMBIO DATOS DEL Restaurant -->
             nombre: "Le Fantôme Gourmand",
             subtitulo: "Una experiencia culinaria inolvidable, en nuestro salón o en tu hogar."
         };
     </script>
-    <div class="container">
-        <header>
-            <h1 id="nombre-restaurante"></h1>
-            <p id="subtitulo-restaurante" class="subtitle"></p>
-        </header>
 
-        <main>
+    <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="nombre-restaurante-hero"></h1>
+            <p id="subtitulo-restaurante-hero" class="subtitle"></p>
+            <a href="#main-content" class="cta-button">Ver Menú y Pedir</a>
+        </div>
+    </div>
+    <div class="container">
+        <main id="main-content">
             <section id="menu">
+                 <header>
+                    <h1 id="nombre-restaurante"></h1>
+                    <p id="subtitulo-restaurante" class="subtitle"></p>
+                </header>
                 <h2>Nuestro Menú</h2>
                 <div id="menu-container"></div>
             </section>
@@ -75,20 +82,22 @@
             </section>
         </main>
 
-        <footer>
+    
+
+<footer>
             <p id="footer-copyright"></p>
         </footer>
     </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            document.title = `${config.nombre} - Restaurant & Despacho`;
-            document.getElementById('nombre-restaurante').textContent = config.nombre;
-            document.getElementById('subtitulo-restaurante').textContent = config.subtitulo;
-            document.getElementById('footer-copyright').innerHTML = `&copy; 2025 ${config.nombre}. Todos los derechos reservados.`;
-        });
-    </script>
-    
-    <script src="script.js"></script>
+  <div id="bm-notification-modal" class="bm-overlay bm-hidden">
+    <div class="bm-content">
+        <button id="bm-close-btn" class="bm-close">&times;</button>
+        <div id="bm-icon"></div>
+        <h3 id="bm-title"></h3>
+        <p id="bm-message"></p>
+    </div>
+</div>
+    <script src="script.js"></script> 
+</body>
+</html>
 </body>
 </html>
